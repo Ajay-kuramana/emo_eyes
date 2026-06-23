@@ -1,0 +1,98 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Emotion Prediction</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f4f9;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .upload-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 400px;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+        }
+
+        .btn {
+            background: #4a90e2;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #357abd;
+        }
+
+        .result {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .result img {
+            max-width: 300px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+        }
+
+        .emotion {
+            font-size: 24px;
+            font-weight: bold;
+            color: #222;
+            background: #e1f5fe;
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <h1>Emotion Detection with EmoEyes</h1>
+
+    <div class="upload-form">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <label>Select an image:</label><br>
+            <input type="file" name="image" accept="image/*" required><br>
+            <button type="submit" class="btn">Predict Emotion</button>
+        </form>
+        {% if error %}
+        <p style="color: #b00020; margin-top: 12px;">{{ error }}</p>
+        {% endif %}
+    </div>
+
+    {% if result %}
+    <div class="result">
+        <h2>Predicted EyesEmotion</h2>
+        <img src="data:image/png;base64,{{ image }}" alt="Uploaded Image">
+        <div class="emotion">{{ result }}</div>
+    </div>
+    {% endif %}
+</body>
+</html>
+{% endblock %}

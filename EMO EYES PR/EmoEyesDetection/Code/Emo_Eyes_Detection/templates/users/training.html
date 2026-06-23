@@ -1,0 +1,78 @@
+{%extends 'users/userbase.html'%}
+{%load static%}
+{%block contents%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Training Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            text-align: center;
+            padding: 40px;
+        }
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #222;
+        }
+        .metric {
+            font-size: 1.3em;
+            margin: 10px 0;
+        }
+        .start-btn {
+            background: #4a90e2;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .start-btn:hover {
+            background: #357abd;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Emotion Detection Model Training</h1>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="start-btn">Start Training</button>
+        </form>
+        {% if info %}
+        <div class="metric" style="color: #0b6a0b;"><strong>{{ info }}</strong></div>
+        {% endif %}
+        {% if error %}
+        <div class="metric" style="color: #b00020;"><strong>{{ error }}</strong></div>
+        {% elif accuracy != None and loss != None %}
+        <div class="metric"><strong>Final Training Accuracy:</strong> {{ accuracy }}%</div>
+        <div class="metric"><strong>Final Training Loss:</strong> {{ loss }}</div>
+        {% if plot %}
+        <img src="data:image/png;base64,{{ plot }}" alt="Training Plot">
+        {% endif %}
+        {% else %}
+        <div class="metric"><strong>No training results yet.</strong> Click "Start Training" and refresh after it completes.</div>
+        {% endif %}
+    </div>
+</body>
+</html>
+{%endblock%}

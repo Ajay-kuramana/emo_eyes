@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contents %}
+<section
+    class="d-flex align-items-center justify-content-center"
+    style="min-height: calc(100vh - 56px);
+           background:
+             linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+             url('{% static "images/home.jpg" %}');
+           background-size: contain;
+           background-position: center;
+           background-repeat: no-repeat;
+           background-attachment: fixed;"
+>
+    <div class="container text-center text-white">
+        <h1 class="display-4 font-weight-bold">Emo Eyes Detection</h1>
+        <p class="lead">Emotion analysis through eye movement tracking</p>
+    </div>
+</section>
+{% endblock %}

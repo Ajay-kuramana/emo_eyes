@@ -1,0 +1,6 @@
+{
+  "accuracy": 97.78,
+  "loss": 0.0682,
+  "val_accuracy": 71.74,
+  "val_loss": 0.791
+}
