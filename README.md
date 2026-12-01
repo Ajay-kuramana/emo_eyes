@@ -40,6 +40,7 @@ No server setup needed
 Good for academic projects
 🔷 2️⃣ Machine Learning / Deep Learning Stack
 
+python version is: 3.10.8
 This is the core of your project 💡
 
 🤖 TensorFlow & Keras
